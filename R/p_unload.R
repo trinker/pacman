@@ -84,17 +84,17 @@ function (..., negate = FALSE, char, character.only = FALSE) {
     if (!identical(toUnloadButCantUnload, character(0))) {
         message(paste0("The following packages are a base ", 
                        "install and will not be unloaded:\n"), 
-                paste0("\b", paste(toUnloadButCantUnload, collapse = ", ")), 
+                paste(toUnloadButCantUnload, collapse = ", "),
                 "\n\n")
     }
     if (!identical(toUnloadButNotLoaded, character(0))) {
         message("The following packages were not previously loaded:\n", 
-                paste0("\b", paste(toUnloadButNotLoaded, collapse = ", ")), 
+                paste(toUnloadButNotLoaded, collapse = ", "),
                 "\n\n")
     }
     if (length(toUnload) > 0) {
         message("The following packages have been unloaded:\n",
-                paste0("\b", paste(toUnload, collapse = ", ")), 
+                paste(toUnload, collapse = ", "),
                 "\n")
     }
 }
