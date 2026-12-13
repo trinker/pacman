@@ -3,11 +3,10 @@
 #' Installs a package provided the package is a CRAN package.
 #' 
 #' @rdname p_install
-#' @param package Name of package(s).
-#' @param character.only logical.  If \code{TRUE} \code{\dots} is treated a 
-#' character string.
-#' @param force logical. Should package be installed if it already exists on 
-#' local system?
+#' @param package Package name or names. Use \code{c()} for multiple names.
+#' @param character.only logical. If \code{TRUE}, evaluate \code{package} as
+#' a character vector.
+#' @param force logical. If \code{FALSE}, skip packages already installed.
 #' @param path The path to the directory that contains the package.  It is 
 #' convenient to set \code{download_path} in .Rprofile options to the downloads 
 #' directory.
@@ -27,8 +26,22 @@ p_install <- function(package, character.only = FALSE, force = TRUE,
     path = getOption("download_path"), 
     try.bioconductor = TRUE, update.bioconductor = FALSE, ...){
 
-    if(!character.only){
-        package <- as.character(substitute(package))
+    if (!character.only) {
+        package_expr <- substitute(package)
+        package <- as.character(package_expr)
+        if (is.call(package_expr) && identical(package_expr[[1L]], quote(c))) {
+            package <- package[-1L]
+        }
+    }
+
+    if (length(package) > 1L) {
+        installed <- vapply(
+            package, p_install, logical(1),
+            character.only = TRUE, force = force, path = path,
+            try.bioconductor = try.bioconductor,
+            update.bioconductor = update.bioconductor, ...
+        )
+        return(invisible(all(installed)))
     }
   
     if (p_exists(package, local = TRUE) && !force){
