@@ -14,13 +14,12 @@ p_get(package, character.only = FALSE, force = TRUE,
   update.bioconductor = FALSE, ...)
 }
 \arguments{
-\item{package}{Name of package(s).}
+\item{package}{Package name or names. Use \code{c()} for multiple names.}
 
-\item{character.only}{logical.  If \code{TRUE} \code{\dots} is treated a 
-character string.}
+\item{character.only}{logical. If \code{TRUE}, evaluate \code{package} as
+a character vector.}
 
-\item{force}{logical. Should package be installed if it already exists on 
-local system?}
+\item{force}{logical. If \code{FALSE}, skip packages already installed.}
 
 \item{path}{The path to the directory that contains the package.  It is 
 convenient to set \code{download_path} in .Rprofile options to the downloads 
